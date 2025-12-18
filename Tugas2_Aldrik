@@ -1,0 +1,95 @@
+listBuku = {}
+maxListBuku = 5
+
+#procedure print list buku
+def printListBuku(data):
+    print("\n======== LIST BUKU =========")
+    for judul, namaPeminjam in data.items():
+        print("Judul buku: ", judul, " -> Peminjam: ", namaPeminjam)
+    print("============================")
+
+#function menghitung jumlah buku tiap peminjam
+def listPeminjam(data):
+    total = {}
+
+    for namaPeminjam in data.values():
+        if namaPeminjam in total:
+            total[namaPeminjam] += 1
+        else:
+            total[namaPeminjam] = 1
+    return total
+
+#procedure print list peminjam
+def printListPeminjam(data):
+    total = {}
+    total = listPeminjam(data)
+    print("\n====== LIST PEMINJAM =======")
+    for namaPeminjam, jumlah in total.items():
+        print("Nama: ", namaPeminjam, " -> Jumlah buku: ", jumlah)
+    print()
+    peminjam_terbanyak(data)
+    print("============================")
+    
+#procedure mencari peminjam buku terbanyak
+def peminjam_terbanyak(data):
+    terbanyak = 0
+    total = listPeminjam(data)
+    for namaPeminjam, jumlah in total.items():
+        if jumlah > terbanyak:
+            terbanyak = jumlah
+            nama = namaPeminjam
+    print("Peminjam buku terbanyak : ", nama, " -> ", terbanyak, " buku")
+
+    
+#main program
+
+#MENU
+print("====== PEMINJAMAN BUKU =====")
+print("1. Masukan buku: \n2. Lihat list buku: \n3. Lihat list peminjam: \n0. Exit")
+a = input("Silahkan pilih menu: ")
+
+#perulangan menu
+while a != "0":
+
+    match a :
+        
+        #case input data buku
+        case "1" :
+            if len(listBuku) < maxListBuku: #pengecekan jumlah buku
+                print("\n====== PEMINJAMAN BUKU =====")
+                judul = input("Masukan Judul Buku: ") #input judul
+                while len(listBuku) < maxListBuku and judul != "selesai" : #pengecekan list buku & inputan
+                    if judul in listBuku : #pengecekan jika data judul sudah ada
+                        print("Data sudah ada!") 
+                    elif judul != "selesai" : #pengecekan jika kata bukan selesai
+                        namaPeminjam = input("Masukan nama peminjam: ") #dapat menginput nama
+                        listBuku[judul] = namaPeminjam #data disimpan di list buku
+                    
+                    if len(listBuku) == maxListBuku : #pengecekan jika list penuh
+                        print("\nLIST PENUH!")
+                    else : #jika tidak penuh
+                        judul = input("Masukan Judul Buku: ")
+            else : 
+                print("\nLIST PENUH!")        
+
+        #case print list buku
+        case "2" :
+            if len(listBuku) == 0 : #pengecekan apakah list kosong
+                print("\nLIST KOSONG!")
+            else :
+                printListBuku(listBuku)
+
+        #case print peminjam buku
+        case "3" :
+            if len(listBuku) == 0 : #pengecekan apakah list kosong
+                print("\nLIST KOSONG!")
+            else :
+                printListPeminjam(listBuku)
+
+    #MENU
+    print("\n====== PEMINJAMAN BUKU =====")
+    print("1. Masukan buku: \n2. Lihat list buku: \n3. Lihat list peminjam: \n0. Exit")
+    a = input("Silahkan pilih menu: ")
+
+#end
+print("======= TERIMAKASIH ========")
